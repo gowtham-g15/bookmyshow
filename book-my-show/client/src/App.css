@@ -1,0 +1,237 @@
+:root {
+  --primary-color: #f84464;
+  --secondary-color: #333;
+  --light-gray: #f5f5f5;
+  --dark-gray: #666;
+  --success-color: #4caf50;
+  --warning-color: #ff9800;
+  --danger-color: #f44336;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.controls {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.controls > * {
+  margin-bottom: 15px;
+}
+
+.controls > *:last-child {
+  margin-bottom: 0;
+}
+
+.show-info,
+.seat-selection,
+.user-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="text"],
+select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 200px;
+}
+
+input[readonly] {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #e63a5a;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.confirm-button {
+  background-color: var(--success-color);
+}
+
+.confirm-button:hover:not(:disabled) {
+  background-color: #3d8b40;
+}
+
+.cancel-button {
+  background-color: var(--danger-color);
+}
+
+.cancel-button:hover:not(:disabled) {
+  background-color: #d32f2f;
+}
+
+.status {
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-left: 4px solid var(--primary-color);
+  margin: 20px 0;
+}
+
+.seat-snapshot {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 4px;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.seats-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.seats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.seat {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0e0e0;
+  border: 2px solid #bdbdbd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.seat:hover:not(:disabled) {
+  background-color: #bdbdbd;
+}
+
+.seat.selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(248, 68, 100, 0.5);
+}
+
+.seat.booked {
+  background-color: var(--danger-color);
+  color: white;
+  cursor: not-allowed;
+}
+
+.seat.held {
+  background-color: var(--warning-color);
+  color: white;
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+h2, h3 {
+  color: var(--secondary-color);
+  margin-bottom: 15px;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
+  
+  .seat {
+    width: 40px;
+    height: 40px;
+    font-size: 12px;
+  }
+  
+  button {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}
+
+/* Screen representation */
+.screen {
+  text-align: center;
+  margin: 20px 0;
+  padding: 10px;
+  background-color: #333;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+}
